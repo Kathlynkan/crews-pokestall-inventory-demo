@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Crew's Pokestall · Inventory</title>
+<meta name="theme-color" content="#fdf1e5">
+<link rel="icon" type="image/png" href="favicon.png?v=265">
+<link rel="apple-touch-icon" href="icon-192.png?v=265">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Crew Pokestall">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=265">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&display=swap">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false">
+
+<div class="shell">
+
+  <!-- Left rail: labelled, light, with expanding lists like a folder tree -->
+  <nav class="rail" aria-label="Main">
+    <div class="rail-head">
+      <a class="logo" href="#overview" aria-label="The Crew's Pokestall, go to Overview">
+        <img src="logo.webp?v=265" width="64" height="64" alt="The Crew's Pokestall logo">
+      </a>
+      <span class="rail-brand">The Crew's Pokestall</span>
+    </div>
+    <ul class="rail-nav">
+      <li><button class="rail-btn" data-view="overview" title="Overview" aria-label="Overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span class="rail-label">Overview</span></button></li>
+      <li class="rail-group" role="presentation"><span>Buying</span></li>
+      <li><button class="rail-btn" data-view="inventory" title="Stock" aria-label="Stock" aria-expanded="false" aria-controls="sub-inventory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span class="rail-label">Stock</span><span class="rail-pm" aria-hidden="true"></span></button>
+        <ul class="rail-sub" id="sub-inventory" aria-label="Stock actions" hidden>
+          <li><button type="button" class="sub-pill" data-m="pk" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><circle cx="12" cy="12" r="2.6"/></svg><span>Pokémon</span></button></li>
+          <li><button type="button" class="sub-pill" data-m="op" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>One Piece</span></button></li>
+          <li><button type="button" class="sub-pill" data-m="lookup" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add stock</span></button></li>
+          <li><button type="button" class="sub-pill" data-m="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><span>Export</span></button></li>
+          <li><button type="button" class="sub-pill" data-m="import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><span>Import</span></button></li>
+        </ul></li>
+      <li><button class="rail-btn" data-view="costs-mat" title="Material costs" aria-label="Material costs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg><span class="rail-label">Material<span class="lbl-long"> costs</span><span class="lbl-short">s</span></span></button></li>
+      <li class="rail-group" role="presentation"><span>Selling</span></li>
+      <li><button class="rail-btn" data-view="claims" title="Claims" aria-label="Claims" aria-expanded="false" aria-controls="sub-claims"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span class="rail-label">Claims</span><span class="rail-dot" id="railClaimDot" hidden></span><span class="rail-pm" aria-hidden="true"></span></button>
+        <ul class="rail-sub" id="sub-claims" aria-label="Claims pages" hidden>
+          <li><button type="button" class="sub-pill" data-claims="open" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Pending payment</span></button></li>
+        </ul></li>
+      <li><button class="rail-btn" data-view="salepick" title="Claim Sale Cards" aria-label="Claim Sale Cards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.5c4 0 5 10 9 10H20M4 17h3.5c1.4 0 2.4-1.2 3.3-2.8M13.2 9.8C14.1 8.2 15.100 7 16.5 7H20M17.5 4.500L20 7l-2.5 2.500M17.5 14.500L20 17l-2.5 2.500"/></svg><span class="rail-label"><span class="lbl-long">Claim Sale Cards</span><span class="lbl-short">Picker</span></span></button></li>
+      <li><button class="rail-btn" data-view="sold" title="Sales" aria-label="Sales" aria-expanded="false" aria-controls="sub-sold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5V4.5a1 1 0 011-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg><span class="rail-label">Sales</span><span class="rail-pm" aria-hidden="true"></span></button>
+        <ul class="rail-sub" id="sub-sold" aria-label="Sales actions" hidden>
+          <li><button type="button" class="sub-pill" data-collection aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 015 6h4l2 2h8a1.5 1.5 0 011.5 1.5v8A1.5 1.5 0 0119 19H5a1.5 1.5 0 01-1.5-1.5z"/></svg><span>Collection</span></button></li>
+        </ul></li>
+      <li><button class="rail-btn" data-view="buyers" title="Buyers" aria-label="Buyers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 010 6.4M18 14.8c1.9.6 3.1 2.3 3.5 5.2"/></svg><span class="rail-label">Buyers</span></button></li>
+    </ul>
+  </nav>
+  <button type="button" class="rail-toggle" id="railToggle" aria-label="Collapse sidebar" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+
+  <main class="panel">
+
+    <header class="top">
+      <a class="top-logo" href="#overview" aria-label="The Crew's Pokestall, go to Overview"><img src="logo-128.webp?v=265" width="44" height="44" alt=""></a>
+      <div class="title-block"><h1 id="pageTitle">Stock</h1><p class="page-sub" id="pageSub"></p></div>
+      <div class="top-actions">
+        <span class="sync-dot" id="syncDot" hidden data-state="busy" role="img" aria-label="Saving…" title="Saving…"></span>
+        <button class="round" id="btnBell" aria-label="Claims waiting for payment">
+          <svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg>
+          <span class="dot" id="bellDot" hidden></span>
+        </button>
+        <button class="btn btn-primary" id="btnAdd" aria-label="Add sale" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add sale
+        </button>
+        <a class="btn btn-line" id="btnLogout" href="#overview" aria-label="Log out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6a1 1 0 00-1 1v14a1 1 0 001 1h3M15 8l4 4-4 4M19 12H9"/></svg>
+          Log out
+        </a>
+      </div>
+    </header>
+
+    <!-- ======================= ADD / EDIT CARD (a page of its own) ======================= -->
+    <section class="view" id="view-card" hidden>
+      <form class="add card-form" id="addForm" autocomplete="off">
+        <div class="box cf-box">
+          <div class="cf-bar">
+            <button type="button" class="btn btn-line btn-sm" id="formLookup">Search online</button>
+          </div>
+
+          <div class="cf-top">
+            <div class="cf-photo">
+              <div class="cf-stage">
+                <div class="img-prev" id="formImgWrap" hidden><img id="formImg" alt="Card preview" referrerpolicy="no-referrer" onerror="this.parentNode.hidden=true;document.getElementById('photoEmpty').hidden=false"></div>
+                <div class="photo-empty" id="photoEmpty"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="1.8"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></svg><span>No photo</span></div>
+              </div>
+              <label class="btn btn-line btn-sm file-btn">Add a photo<input type="file" id="photoFile" class="sr" accept="image/*"></label>
+              <button type="button" class="btn btn-ghost btn-sm" id="photoClear" hidden>Remove photo</button>
+            </div>
+            <div class="cf-main">
+              <label>Card code<input name="code" required placeholder="OP05-119, or CUSTOM-001" autocomplete="off"></label>
+              <label>Name<input name="name" required placeholder="Card name"></label>
+            </div>
+          </div>
+
+          <div class="cf-grid3">
+            <label>Game
+              <select name="game"><option value="op">One Piece</option><option value="pk">Pokémon</option><option value="ot">Other</option></select>
+            </label>
+            <label>Language
+              <select name="lang">
+                <option value="en">English</option><option value="ja">Japanese</option><option value="zh">Chinese</option><option value="ko">Korean</option><option value="other">Others</option>
+              </select>
+            </label>
+            <label id="addQtyField" class="qty-field">Copies you have<input name="qty" type="number" min="1" max="200" value="1" inputmode="numeric"></label>
+            <label id="addStatusField" hidden>Status
+              <select name="status"><option value="listed">Listed</option><option value="unlisted">Not listed</option><option value="claimed">Claimed</option><option value="sold">Sold</option></select>
+            </label>
+          </div>
+          <label id="langOtherField" hidden>Other language
+            <input name="langOther" placeholder="Type the language, e.g. Thai" autocomplete="off">
+          </label>
+
+          <div class="cf-grid3">
+            <label>Cost (S$)<input name="cost" type="number" min="0" step="0.01" placeholder="Add later"></label>
+            <label>Listed price (S$)<input name="price" type="number" min="0" step="0.01" placeholder="Optional"></label>
+            <label>Market price (S$)<input name="market" type="number" min="0" step="0.01" placeholder="Optional"></label>
+          </div>
+
+          <details class="cf-more" id="cfMore">
+            <summary><span>More details</span><span class="sub" id="cfMoreSum"></span></summary>
+            <div class="cf-grid2">
+              <label>Rarity<input name="rarity" list="rarityList" placeholder="SR, SEC, Promo…" autocomplete="off"></label>
+              <label>Card type
+                <select name="finish"><option value="normal">Normal</option><option value="holo">Holofoil</option><option value="reverse">Reverse Holofoil</option></select>
+              </label>
+              <label>Condition
+                <select name="cond"><option>NM</option><option>LP</option><option>MP</option><option>HP</option><option>DMG</option></select>
+              </label>
+              <label>Set name<input name="setName" placeholder="Optional" autocomplete="off"></label>
+              <label>Bulk stock<select name="lotId" id="addLot"></select></label>
+              <label class="cf-wide">Image link<input name="image" inputmode="url" placeholder="https://…" autocomplete="off"></label>
+              <label class="cf-wide">Notes<textarea name="notes" rows="3" placeholder="Optional"></textarea></label>
+              <input type="hidden" name="priceUrl">
+              <input type="hidden" name="opSet">
+            </div>
+          </details>
+          <datalist id="rarityList"><option value="SEC"><option value="SR"><option value="R"><option value="UC"><option value="C"><option value="L"><option value="SAR"><option value="AR"><option value="RR"><option value="Promo"><option value="Parallel"><option value="Custom"></datalist>
+        </div>
+
+        <div class="box copies-box" id="copiesBox" hidden>
+          <h2>Copies</h2>
+          <p class="sub" id="copiesInfo"></p>
+          <div class="copies-row">
+            <label>Add copies<input type="number" id="copiesN" min="1" max="200" value="1" inputmode="numeric"></label>
+            <button type="button" class="btn btn-line" id="copiesAdd">Add copies</button>
+          </div>
+          <div class="copies-del">
+            <button type="button" class="btn btn-ghost danger" id="delOne">Delete this card</button>
+            <button type="button" class="btn btn-ghost danger" id="delAll" hidden>Delete all unsold copies</button>
+          </div>
+        </div>
+
+        <div class="dlg-foot page-foot">
+          <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="addSubmit">Add to inventory</button>
+        </div>
+      </form>
+
+      <div class="box sale-page" id="salePage" hidden>
+        <div class="sale-top">
+          <label>Buyer name (required)<input id="saleBuyer" list="saleBuyers" placeholder="Buyer's Telegram name, e.g. @jiaxuan88" autocomplete="off"></label>
+          <datalist id="saleBuyers"></datalist>
+          <label>Find a card in inventory<input id="saleSearch" type="search" placeholder="Search name, code or artist" autocomplete="off"></label>
+        </div>
+        <div class="sale-grid">
+          <div class="sale-cart">
+            <div id="saleCart" aria-live="polite"></div>
+            <div class="row-actions">
+              <button type="button" class="btn btn-ghost" id="saleCancel">Cancel</button>
+              <button type="button" class="btn btn-ghost" id="saleClear">Clear</button>
+              <button type="button" class="btn btn-line" id="saleAdd">Add sale</button>
+              <button type="button" class="btn btn-primary" id="saleBill">Add sale and bill buyer</button>
+            </div>
+          </div>
+          <div class="sale-pick">
+            <ul class="sale-results" id="saleResults"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= LOOK UP A CARD (a page of its own) ======================= -->
+    <section class="view" id="view-lookup" hidden>
+      <div class="lookup-page">
+        <div class="box lookup-box">
+          <div class="lookup-top">
+            <button type="button" class="btn btn-line btn-sm" data-close-lookup hidden>&larr; Back</button>
+            <div class="seg" id="lookupMode" role="radiogroup" aria-label="What to add">
+              <button type="button" role="radio" data-mode="cards" aria-checked="true">Cards</button>
+              <button type="button" role="radio" data-mode="sets" aria-checked="false">Sets</button>
+              <button type="button" role="radio" data-mode="bulk" aria-checked="false">Bulk</button>
+            </div>
+            <div class="game-pick">
+              <div class="seg" id="lookupGames" role="radiogroup" aria-label="Game">
+                <button type="button" role="radio" data-game="pk" aria-checked="true">Pokémon</button>
+                <button type="button" role="radio" data-game="op" aria-checked="false">One Piece</button>
+              </div>
+            </div>
+          </div>
+          <form id="lookupForm" class="lookup-form">
+            <label class="sr" for="lookupQ">Card name, code or set</label>
+            <input id="lookupQ" placeholder="Card name, code or set, e.g. Charizard ex, OBF-125 or Obsidian Flames" autocomplete="off" required>
+            <button type="submit" class="btn btn-primary" id="lookupGo">Search</button>
+            <label class="set-search" id="setSearchRow" hidden><span class="sr">Search by set name or code</span><input id="setQ" type="search" placeholder="Search by set name or code, e.g. Obsidian Flames or SV2a" autocomplete="off"></label>
+            <div class="seg set-stock" id="setStock" role="radiogroup" aria-label="Which sets to show" hidden>
+              <button type="button" role="radio" data-stock="all" aria-checked="true">All sets</button>
+              <button type="button" role="radio" data-stock="have" aria-checked="false">In stock</button>
+            </div>
+          </form>
+          <div class="lang-row" id="langRow">
+            <span class="sub">Language</span>
+            <div class="seg" id="lookupLangSeg" role="radiogroup" aria-label="Card language">
+              <button type="button" role="radio" data-lang="en" aria-checked="true">English</button>
+              <button type="button" role="radio" data-lang="ja" aria-checked="false">Japanese</button>
+              <button type="button" role="radio" data-lang="zh" aria-checked="false">Chinese</button>
+              <button type="button" role="radio" data-lang="ko" aria-checked="false">Korean</button>
+              <button type="button" role="radio" data-lang="other" aria-checked="false">Others</button>
+            </div>
+            <label class="lookup-other" id="lookupOtherWrap" hidden><span class="sr">Type the language</span><input id="lookupOther" placeholder="Type the language, e.g. Thai" autocomplete="off"></label>
+            <label class="pill-select" id="lookupSourceWrap"><span class="sr">Pokémon source</span>
+              <select id="lookupSource"><option value="ptcg">pokemontcg.io</option><option value="tcgdex">TCGdex</option></select>
+            </label>
+          </div>
+          <p class="sub lookup-note" id="lookupLangNote" hidden></p>
+          <div class="lookup-db" id="lookupDb">
+            <div class="lookup-db-text"><b>Card database</b><span class="sub" id="dbStatus"></span></div>
+            <progress id="dbBar" max="100" value="0" hidden></progress>
+            <div class="lookup-db-btns">
+              <button type="button" class="btn btn-line btn-sm" id="dbGo">Refresh</button>
+            </div>
+          </div>
+        </div>
+        <p class="sub lookup-status" id="lookupStatus" role="status" aria-live="polite"></p>
+        <div class="lookup-grid" id="lookupGrid"></div>
+        <div class="set-grid" id="setGrid" hidden></div>
+        <div class="lookup-more" id="lookupMore" hidden><button type="button" class="btn btn-line" id="lookupMoreBtn"></button></div>
+        <div class="box" id="lotBox">
+          <div class="box-head"><div><h2>Bulk stock</h2><p class="sub">A box, case or bulk lot bought in one go. Each card in it costs what you paid (with shipping) divided by the number of cards. Add cards here, or tick them on the Pokémon and One Piece pages.</p></div></div>
+          <form id="lotForm" class="lotform">
+            <label>Name<input name="name" required placeholder="SM 1500 bulk" autocomplete="off"></label>
+            <label>Date<input name="date" type="date"></label>
+            <label>Total paid (S$)<input name="total" type="number" min="0" step="0.01" required></label>
+            <label>Shipping cost (S$)<input name="shipping" type="number" min="0" step="0.01" placeholder="Optional"></label>
+            <label>Number of cards<input name="count" type="number" min="1" step="1" inputmode="numeric" required placeholder="1500"></label>
+            <button type="submit" class="btn btn-primary">Add bulk stock</button>
+          </form>
+          <ul class="lots" id="lotList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= OVERVIEW ======================= -->
+    <section class="view" id="view-overview" hidden>
+      <div class="kpis four" id="ovKpis"></div>
+      <div class="ov-grid">
+        <div class="box ov-donut">
+          <h3>Inventory units</h3>
+          <div class="donut-wrap" id="ovDonut"></div>
+        </div>
+        <div class="box ov-line">
+          <div class="box-head"><h3>Sales vs spending</h3><div class="range-pills" role="tablist" aria-label="How far back">
+            <button type="button" role="tab" data-flow="7" aria-selected="false">1W</button><button type="button" role="tab" data-flow="30" aria-selected="true">1M</button><button type="button" role="tab" data-flow="90" aria-selected="false">3M</button><button type="button" role="tab" data-flow="180" aria-selected="false">6M</button>
+          </div></div>
+          <div id="ovLine"></div>
+        </div>
+        <div class="box ov-bars">
+          <div class="box-head"><h3>Top sets by sales</h3><span class="sub">Tap a set</span></div>
+          <div class="bars" id="ovBars"></div>
+        </div>
+      </div>
+      <div class="box ov-net" id="netChart">
+        <div class="box-head"><h3>Net profit by month</h3><span class="sub" id="ovNetSub"></span></div>
+        <div id="ovNet"></div>
+      </div>
+    </section>
+
+    <!-- ======================= INVENTORY ======================= -->
+    <section class="view" id="view-inventory" hidden>
+
+      <div class="row-1">
+        <div class="block block-chart">
+          <h2>Stock value</h2>
+          <div class="card chart-card" id="chartCard">
+            <div class="chart-head">
+              <div>
+                <p class="big" id="stockValue">S$0</p>
+                <p class="sub" id="stockSub">at list price</p>
+              </div>
+            </div>
+            <div class="chart" id="chart"></div>
+            <div class="tabs" role="tablist" aria-label="Chart range">
+              <button role="tab" data-range="7" aria-selected="false">1W</button>
+              <button role="tab" data-range="30" aria-selected="true">1M</button>
+              <button role="tab" data-range="90" aria-selected="false">3M</button>
+            </div>
+            <div class="tip" id="tip" hidden></div>
+          </div>
+        </div>
+
+        <div class="block block-costs">
+          <h2>Material costs</h2>
+          <div class="kpis" id="kpis"></div>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="block block-table" id="tableBlock">
+          <div class="table-head">
+            <h2 id="tableTitle">Cards</h2>
+          </div>
+
+          <div class="filters">
+            <label class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+              <span class="sr">Search by name or code</span>
+              <input id="fSearch" type="search" placeholder="Search name, code or artist" autocomplete="off">
+            </label>
+            <label class="pill-select"><span class="sr">Status</span>
+              <select id="fStatus">
+                <option value="stock">In stock</option>
+                <option value="listed">Listed</option>
+                <option value="claimed">Claimed</option>
+                <option value="unlisted">Not listed</option>
+                <option value="sold">Sold</option>
+                <option value="all">All cards</option>
+              </select>
+            </label>
+            <label class="pill-select"><span class="sr">Game</span>
+              <select id="fGame">
+                <option value="all">Both games</option>
+                <option value="op">One Piece</option>
+                <option value="pk">Pokémon</option>
+                <option value="ot">Other</option>
+              </select>
+            </label>
+            <label class="pill-select" id="sortWrap"><span class="sr">Sort cards by</span>
+              <select id="fSort">
+                <option value="days:asc">Newest first</option>
+                <option value="days:desc">Longest in stock</option>
+                <option value="price:desc">Price, high to low</option>
+                <option value="price:asc">Price, low to high</option>
+                <option value="delta:desc">Most above market</option>
+                <option value="delta:asc">Most below market</option>
+                <option value="name:asc">Name A to Z</option>
+              </select>
+            </label>
+            <div class="view-tog" role="group" aria-label="How to show cards">
+              <button type="button" data-layout="gallery" aria-pressed="true" title="Show card pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/></svg>Gallery</button>
+              <button type="button" data-layout="table" aria-pressed="false" title="Show a table"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>Table</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <div class="gallery" id="gallery"></div>
+            <table class="inv clickable" id="invTable">
+              <thead>
+                <tr>
+                  <th class="c-card" aria-sort="none"><button data-sort="name">Card</button></th>
+                  <th class="num" aria-sort="none"><button data-sort="cost">Cost</button></th>
+                  <th class="num c-qty">Qty</th>
+                  <th class="num" aria-sort="none"><button data-sort="price">Listed</button></th>
+                  <th class="num" aria-sort="none"><button data-sort="market">Market</button></th>
+                  <th class="c-edit"><span class="sr">Edit</span></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <div class="empty" id="empty" hidden>
+              <p><strong>No cards match these filters.</strong></p>
+            </div>
+          </div>
+          <p class="table-foot"><span id="count"></span></p>
+        </div>
+
+        <aside class="side">
+          <div class="promo" id="promo">
+            <div class="promo-copy">
+              <h3 id="promoTitle"></h3>
+              <p id="promoText"></p>
+              <button class="btn btn-soft" id="promoBtn">Review slow cards</button>
+            </div>
+            <span class="promo-deco" aria-hidden="true"></span>
+          </div>
+
+          <div class="card sales">
+            <div class="sales-head">
+              <h3>Recently sold</h3>
+              <p class="sub" id="monthProfit"></p>
+            </div>
+            <ul id="sales"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================= CLAIMS ======================= -->
+    <section class="view" id="view-claims" hidden>
+      <div class="box import-box">
+        <div class="box-head"><h2>Add claims from Telegram</h2></div>
+
+        <div id="modeTelegram">
+          <div class="dropzone" id="tgDrop">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+            <div class="dz-text"><b>Drag and drop your Telegram export here</b></div>
+            <label class="btn btn-line file-btn">Choose files<input type="file" id="tgFiles" class="sr" multiple accept=".json,.html,.htm,.txt,.log,image/*"></label>
+          </div>
+          <div class="import-row">
+            <span class="sub" id="tgFileName"></span>
+            <label class="inline-field" hidden>Your Telegram name <input id="tgMe" autocomplete="off"></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="box" id="claimReview" hidden>
+        <div class="box-head"><h2>Review before importing</h2>
+          <div class="seg" id="reviewView" role="tablist" aria-label="Group the review">
+            <button type="button" role="tab" data-view="card" aria-selected="true">By card</button>
+            <button type="button" role="tab" data-view="buyer" aria-selected="false">By buyer</button>
+          </div></div>
+        <div id="claimReviewBody"></div>
+      </div>
+
+    </section>
+
+    <!-- ======================= OPEN CLAIMS (a tab of its own) ======================= -->
+    <section class="view" id="view-claims-open" hidden>
+      <div class="kpis four three" id="claimKpis"></div>
+
+      <div class="table-head">
+        <h2>Pending payment</h2>
+        <div class="pills"><span class="sub" id="claimsSub"></span>
+          <div class="seg" id="claimsView" role="tablist" aria-label="Group pending payments">
+            <button type="button" role="tab" data-view="buyer" aria-selected="true">By buyer</button>
+            <button type="button" role="tab" data-view="card" aria-selected="false">By card</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnBillAll">Bill buyers</button></div>
+      </div>
+      <div class="groups" id="claimGroups"></div>
+    </section>
+
+    <!-- ======================= SOLD ======================= -->
+    <section class="view" id="view-sold" hidden>
+      <div class="kpis four three" id="soldKpis"></div>
+
+      <div class="table-head">
+        <h2 id="soldTitle">Sold cards</h2>
+        <div class="pills">
+          <label class="pill-select"><span class="sr">Period</span>
+            <select id="sRange">
+              <option value="month">This month</option>
+              <option value="90">Last 90 days</option>
+              <option value="all">All time</option>
+            </select>
+          </label>
+          <button class="btn btn-line" id="btnExport">Export CSV</button>
+        </div>
+      </div>
+      <div class="filters">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <span class="sr">Search sold cards</span>
+          <input id="sSearch" type="search" placeholder="Search card, code or buyer" autocomplete="off">
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table class="inv clickable">
+          <thead>
+            <tr>
+              <th>Card</th><th>Buyer</th><th>Sold on</th>
+              <th class="num">Cost</th><th class="num">Sold for</th><th class="num">Profit</th><th class="num">Margin</th><th class="c-edit"><span class="sr">Edit</span></th>
+            </tr>
+          </thead>
+          <tbody id="soldRows"></tbody>
+        </table>
+        <div class="empty" id="soldEmpty" hidden>
+          <p><strong>No sales in this period.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CLAIM SALE CARDS ======================= -->
+    <section class="view" id="view-salepick" hidden>
+      <div class="seg sp-tabs" id="spGame" role="tablist" aria-label="Game">
+        <button type="button" role="tab" data-game="pk" aria-selected="true">Pokémon</button>
+        <button type="button" role="tab" data-game="op" aria-selected="false">One Piece</button>
+      </div>
+      <div class="sp-setup">
+        <div class="sp-block">
+          <div class="table-head"><h2>Pick from</h2><button type="button" class="link-btn" id="spClear">Untick all</button></div>
+          <ul class="sp-list" id="spSeries"></ul>
+        </div>
+        <div class="sp-block sp-opts">
+          <label class="sp-field">How many cards<input id="spCount" type="number" min="1" max="1000" step="1" inputmode="numeric"></label>
+          <div class="sp-field">Take from
+            <div class="seg" id="spFrom" role="radiogroup" aria-label="Take from">
+              <button type="button" role="radio" data-from="all" aria-checked="true">All stock</button>
+              <button type="button" role="radio" data-from="single" aria-checked="false">Singles</button>
+              <button type="button" role="radio" data-from="bulk" aria-checked="false">Bulk</button>
+            </div>
+          </div>
+          <label class="sp-check"><input type="checkbox" id="spUnique" checked>No two of the same card</label>
+          <p class="sub" id="spAvail" aria-live="polite"></p>
+          <button type="button" class="btn btn-primary" id="spPick">Pick 100 random cards</button>
+          <div class="sp-sales">
+            <h3>Your last 3 sales</h3>
+            <p class="sub">Copy list saves a sale. Its cards sit out the next 3 sales.</p>
+            <ul id="spSales"></ul>
+          </div>
+        </div>
+      </div>
+      <div id="spResults" hidden>
+        <div class="sp-head">
+          <h2 id="spTitle"></h2>
+          <div class="sp-head-acts"><button type="button" class="btn btn-line" id="spAgain">Pick again</button><button type="button" class="btn btn-primary" id="spCopy">Copy list</button></div>
+        </div>
+        <p class="sub sp-note" id="spNote" hidden></p>
+        <ul class="sp-grid" id="spCards"></ul>
+      </div>
+    </section>
+
+    <!-- ======================= COLLECTION ======================= -->
+    <section class="view" id="view-collection" hidden>
+      <div class="pill-row" id="collectPills" role="group" aria-label="Collection method"></div>
+      <p class="hint" id="collectHint" hidden></p>
+      <div class="collect-list" id="collectList"></div>
+      <p class="table-foot"><button class="link-btn" id="collectDone" hidden></button></p>
+    </section>
+
+    <!-- ======================= BUYERS ======================= -->
+    <section class="view" id="view-buyers" hidden>
+      <div class="kpis four" id="buyerKpis"></div>
+      <div class="table-head"><h2>Buyers</h2></div>
+      <div class="table-wrap">
+        <table class="inv clickable">
+          <thead>
+            <tr>
+              <th>Buyer</th><th class="num">Orders</th><th class="num">Cards</th><th class="num">Spent</th><th class="num">Profit</th><th>Last order</th><th class="num">Pending payment</th><th>Type</th><th class="c-go"><span class="sr">Open</span></th>
+            </tr>
+          </thead>
+          <tbody id="buyerRows"></tbody>
+        </table>
+        <div class="empty" id="buyerEmpty" hidden>
+          <p><strong>No buyers yet.</strong></p>
+        </div>
+      </div>
+    </section>
+    <!-- ======================= ONE BUYER (a page of its own) ======================= -->
+    <section class="view" id="view-buyer" hidden>
+      <div class="buyer-page" id="buyerPage"></div>
+    </section>
+
+    <!-- ======================= COSTS ======================= -->
+    <section class="view" id="view-costs" hidden>
+      <div class="kpis four" id="costKpis"></div>
+
+      <div class="box" id="costSummary" hidden>
+        <div class="box-head"><div><h2>All costs</h2></div></div>
+        <ul class="matlist sum" id="costSumList"></ul>
+        <p class="sub sum-note" id="costSumNote" hidden></p>
+      </div>
+
+      <div class="box" id="invCostBox">
+        <div class="box-head">
+          <div><h2 id="invCostTitle">Inventory cost</h2></div>
+          <div class="seg" id="cKind" role="tablist" aria-label="Which cards">
+            <button type="button" role="tab" data-kind="single" aria-selected="true">Singles</button>
+            <button type="button" role="tab" data-kind="bulk" aria-selected="false">Bulk stock</button>
+          </div>
+        </div>
+        <div class="filters">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <span class="sr">Search cards</span>
+            <input id="cSearch" type="search" placeholder="Search name, code or artist" autocomplete="off">
+          </label>
+          <button class="chip" id="cMissing" aria-pressed="false">Missing cost</button>
+          <label class="pill-select"><span class="sr">Which cards</span>
+            <select id="cStatus"><option value="stock">In stock</option><option value="all">All cards</option></select>
+          </label>
+        </div>
+        <div class="bulkbar" id="bulkBar" hidden>
+          <b id="bulkCount"></b>
+          <label>Cost for each (S$)<input id="bulkEach" type="number" min="0" step="0.01" inputmode="decimal"></label>
+          <button type="button" class="btn btn-line btn-sm" id="bulkApplyEach">Set for each</button>
+          <label>Bundle total (S$)<input id="bulkTotal" type="number" min="0" step="0.01" inputmode="decimal"></label>
+          <button type="button" class="btn btn-line btn-sm" id="bulkSplit">Split by market value</button>
+          <span class="bulk-lot" id="bulkLotWrap"><label>Bulk stock<select id="bulkLot"></select></label>
+          <button type="button" class="btn btn-line btn-sm" id="bulkLotAdd">Put in bulk stock</button></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="bulkClear">Clear</button>
+        </div>
+        <div class="table-wrap">
+          <table class="inv">
+            <thead>
+              <tr>
+                <th class="c-star"><input type="checkbox" id="costAll" aria-label="Select all shown cards"></th>
+                <th>Card</th><th class="num">Market</th><th class="num">Your cost</th><th class="num">Cost vs market</th><th>Status</th><th class="c-edit"><span class="sr">Edit</span></th>
+              </tr>
+            </thead>
+            <tbody id="costRows"></tbody>
+          </table>
+          <div class="empty" id="costEmpty" hidden><p><strong id="costEmptyText">No cards to show.</strong></p></div>
+        </div>
+      </div>
+
+      <div class="box" id="matBox">
+        <div class="box-head"><div><h2>Material cost</h2></div></div>
+        <ul class="matlist" id="matList"></ul>
+        <form id="matForm" class="matform">
+          <label>Item<input name="item" required placeholder="Penny sleeves, 500 pack" autocomplete="off"></label>
+          <label>Qty<input name="qty" type="number" min="1" step="1" inputmode="numeric" placeholder="1"></label>
+          <label>Total cost (S$)<input name="amount" type="number" min="0" step="0.01" required></label>
+          <button type="submit" class="btn btn-primary">Add expense</button>
+        </form>
+      </div>
+
+      <div class="box" id="matAllBox" hidden>
+        <div class="box-head"><div><h2>All materials</h2></div><button type="button" class="btn btn-line btn-sm" data-go="costs-mat">Add an expense</button></div>
+        <div class="table-wrap">
+          <table class="inv mat-all">
+            <thead><tr><th>Date</th><th>Item</th><th class="num">Qty</th><th class="num">Total cost</th><th class="num">Each</th><th class="c-edit"><span class="sr">Remove</span></th></tr></thead>
+            <tbody id="matAllRows"></tbody>
+          </table>
+          <div class="empty" id="matAllEmpty" hidden><p><strong>No materials yet.</strong></p></div>
+        </div>
+        <div class="box-foot" id="matFoot" hidden>
+          <button type="button" class="btn btn-line" id="matCancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="matSave">Save</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Confirm box: replaces the browser's own pop-up for deletes and other "are you sure" questions -->
+<dialog id="askDlg" class="ask" aria-labelledby="askTitle" aria-describedby="askText">
+  <div class="ask-body">
+    <h2 id="askTitle"></h2>
+    <p id="askText"></p>
+    <div class="ask-foot">
+      <button type="button" class="btn btn-line" id="askNo">Cancel</button>
+      <button type="button" class="btn btn-primary" id="askYes">Delete</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- What is behind a bar of the Sales vs spending graph -->
+<dialog id="flowDlg" aria-label="Sales and spending detail">
+  <div class="drawer-inner" id="flowBody"></div>
+</dialog>
+
+<!-- Who claimed a card (opened from the Claimed badge in Stock) -->
+<dialog id="claimersDlg" aria-label="Who claimed this card">
+  <div class="drawer-inner" id="claimersBody"></div>
+</dialog>
+
+<!-- Card detail drawer -->
+<dialog id="drawer" aria-labelledby="dName">
+  <div class="drawer-inner" id="drawerBody"></div>
+</dialog>
+
+
+<!-- Add a missing card to inventory from the Telegram review (a pop-up, so the review stays where it is) -->
+<dialog id="invDlg" aria-labelledby="invTitle">
+  <form class="add wide" id="invForm" autocomplete="off">
+    <div class="dlg-head">
+      <h2 id="invTitle">Add to inventory</h2>
+      <button type="button" class="round" data-inv-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="inv-cols">
+      <div class="inv-photo" id="invPhoto"></div>
+      <div class="cf-main">
+        <label>Card code (set number)<input id="invCode" placeholder="e.g. SV3-62. Left empty, one is made up"></label>
+        <label>Name<input id="invName" required></label>
+      </div>
+    </div>
+    <div class="cf-grid3">
+      <label>Game<select id="invGame"><option value="pk">Pokémon</option><option value="op">One Piece</option><option value="ot">Other</option></select></label>
+      <label>Language<select id="invLang"><option value="en">English</option><option value="ja">Japanese</option><option value="zh">Chinese</option><option value="ko">Korean</option></select></label>
+      <label>How many copies<input id="invQty" type="number" min="1" max="200" value="1"></label>
+    </div>
+    <div class="cf-grid2">
+      <label>Cost (S$)<input id="invCost" type="number" min="0" step="0.01" placeholder="Add later if unsure"></label>
+      <label>Listed price (S$)<input id="invPrice" type="number" min="0" step="0.01" required></label>
+    </div>
+    <details class="cf-more">
+      <summary><span>More details</span><span class="sub">Rarity, condition, set name</span></summary>
+      <div class="cf-grid3">
+        <label>Rarity<input id="invRarity" placeholder="SR, SEC, Promo…"></label>
+        <label>Condition<select id="invCond"><option>NM</option><option>LP</option><option>MP</option><option>HP</option><option>DMG</option></select></label>
+        <label>Set name<input id="invSet" placeholder="Optional"></label>
+      </div>
+    </details>
+    <div class="inv-find">
+      <label>Find the exact card in the card database<input id="invQ" type="search" placeholder="Pokémon or card name"></label>
+      <div class="inv-suggest" id="invSuggest"></div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-ghost" data-inv-close>Cancel</button>
+      <button type="submit" class="btn btn-primary">Add to inventory</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Search your inventory for the card a claim is for -->
+<div class="pickpop" id="pickPop" hidden>
+  <input id="pickQ" type="search" placeholder="Search your inventory, e.g. pikachu" autocomplete="off" aria-label="Search your inventory">
+  <ul id="pickList"></ul>
+</div>
+
+<!-- Card picture, enlarged -->
+<dialog id="zoomDlg" class="zoom" aria-label="Card picture"><img alt="" id="zoomImg"></dialog>
+
+<!-- Bill buyer dialog -->
+<dialog id="billDlg" aria-labelledby="billTitle">
+  <div class="add wide">
+    <div class="dlg-head">
+      <h2 id="billTitle">Bill buyers</h2>
+      <button type="button" class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="bill-list" id="billList"></div>
+    <details class="bill-wording">
+      <summary>Change the saved wording</summary>
+      <div class="bill-settings">
+        <div class="wording-pick">
+          <span class="sub">Wording for</span>
+          <div class="seg" id="billSets" role="tablist" aria-label="Which wording to edit">
+            <button type="button" role="tab" data-set="op" aria-selected="true">One Piece</button>
+            <button type="button" role="tab" data-set="pk" aria-selected="false">Pokémon</button>
+            <button type="button" role="tab" data-set="mix" aria-selected="false">Both games</button>
+          </div>
+        </div>
+        <p class="sub" id="billSetNote"></p>
+        <label>Opening<textarea id="billIntro" rows="2"></textarea></label>
+        <label>Dealing options and payment (the same for everyone)<textarea id="billPay" rows="16"></textarea></label>
+        <label>Closing<textarea id="billEnd" rows="2"></textarea></label>
+        <button type="button" class="link-btn" id="billReset">Reset all wording</button>
+      </div>
+    </details>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-ghost" data-close>Close</button>
+      <button type="button" class="btn btn-primary" id="billCopyAll">Copy all bills</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Listed prices that look automatic: review once and reset the ones you never set -->
+<dialog id="autoPriceDlg" aria-labelledby="apTitle">
+  <div class="add imp-wrap">
+    <div class="dlg-head">
+      <h2 id="apTitle">Reset these listed prices?</h2>
+      <button type="button" class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p class="hint" id="apSummary"></p>
+    <div class="imp-list" id="apList"></div>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-ghost" data-close>Keep my prices</button>
+      <button type="button" class="btn btn-primary" id="apReset">Reset to Add price</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Import check: confirm the cards found for each row of the file -->
+<dialog id="importDlg" aria-labelledby="impTitle">
+  <div class="add imp-wrap">
+    <div class="dlg-head">
+      <h2 id="impTitle">Check your cards</h2>
+      <button type="button" class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p class="hint" id="impSummary"></p>
+    <div class="imp-list" id="impList"></div>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+      <button type="button" class="btn btn-primary" id="impAdd" disabled>Add cards</button>
+    </div>
+  </div>
+</dialog>
+
+<input type="file" id="importFile" class="sr" accept=".csv,text/csv" tabindex="-1">
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="demo-seed.js"></script>
+<script src="data.js?v=265"></script>
+<script src="telegram.js?v=265"></script>
+<script src="catalog.js?v=265"></script>
+<script src="lookup.js?v=265"></script>
+<script src="app.js?v=265"></script>
+<script src="claims.js?v=265"></script>
+<script src="costs.js?v=265"></script>
+<script src="manage.js?v=265"></script>
+<script src="collect.js?v=265"></script>
+<script src="salepick.js?v=265"></script>
+<script src="main.js?v=265"></script>
+<script src="tour.js"></script>
+<script src="demo-tour.js"></script>
+</body>
+</html>
